@@ -1,0 +1,11 @@
+[package]
+name = "a2a_protocol"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Shared A2A (Agent-to-Agent / App-to-App) payload types for SOULBOUND"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

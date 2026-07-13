@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["a2a_protocol", "backend", "contracts"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["tomeido"]
+license = "MIT"
+repository = "https://github.com/tomeido/soulbound"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+a2a_protocol = { path = "a2a_protocol" }

@@ -1,0 +1,22 @@
+[package]
+name = "soulbound-backend"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "SOULBOUND Axum backend — chat API, personality engine, tomeiChain client"
+
+[dependencies]
+a2a_protocol = { workspace = true }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+dotenvy = "0.15"
+
+[features]
+# TLS is opt-in so the default build stays pure Rust (no C toolchain needed).
+# Enable it to call https endpoints (e.g. the Anthropic API directly):
+#   cargo build -p soulbound-backend --features tls
+tls = ["reqwest/rustls-tls"]
