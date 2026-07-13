@@ -10,6 +10,23 @@ a non-transferable identity token that records who the persona belongs to, a
 versioned hash of its decentralized memory, and an ERC-6551-equivalent
 token-bound account that lets the persona act as its own on-chain agent.
 
+## 한국어 안내
+
+SOULBOUND는 개인 홈서버 체인 **tomeiChain** 위에서 동작하는 AI 컴패니언 /
+버추얼 아이돌 서비스의 Rust 모노레포입니다. 모든 AI 캐릭터는 양도 불가능한
+**SoulboundPersona** 토큰으로 체인에 고정되며, 소유자·기억(메모리) 해시·
+토큰 바운드 계정(ERC-6551 상당)을 함께 기록합니다.
+
+- `backend/` — Axum HTTP 서버: 채팅 API(에니어그램/MBTI 성격 엔진 + LLM 래퍼),
+  메모리 루트 앵커링, tomeiChain JSON-RPC 클라이언트
+- `contracts/` — tomeiChain 네이티브 Rust 컨트랙트(`init`/`execute`/`query`)
+- `a2a_protocol/` — 에이전트 간(A2A) 공용 메시지 타입 라이브러리
+- `shared/architecture.md` — A2A 파이프라인 전체 설계 문서
+
+실행 방법: `cp .env.example .env` 후 `cargo run -p soulbound-backend`.
+tomeiChain 노드나 LLM API 키가 없어도 오프라인 스텁 모드로 동작합니다.
+https LLM 엔드포인트를 쓰려면 `--features tls` 빌드가 필요합니다(아래 참고).
+
 ## Architecture
 
 | Crate / dir | Kind | Purpose |
